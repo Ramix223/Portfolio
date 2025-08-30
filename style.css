@@ -1,0 +1,39 @@
+/* تنسيقات عامة */
+body {
+    font-family: 'Tajawal', sans-serif;
+}
+
+/* تنسيقات كروت */
+.auth-card {
+    transition: transform 0.3s ease;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+}
+
+/* تنسيقات حقول الإدخال */
+.form-control {
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.25rem rgba(74, 107, 175, 0.25);
+}
+
+/* تنسيقات الأزرار */
+.btn {
+    transition: all 0.3s ease;
+}
+
+/* تنسيقات شريط قوة كلمة المرور */
+.password-strength .progress {
+    border-radius: 3px;
+}
+
+/* تنسيقات متجاوبة */
+@media (max-width: 768px) {
+    .auth-card {
+        margin: 0 10px;
+    }
+}

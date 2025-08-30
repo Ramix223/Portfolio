@@ -1,0 +1,77 @@
+{
+    "meals": [
+      {
+        "id": 1,
+        "name": "وجبة الإفطار الكاملة",
+        "description": "بيض، خبز توست، جبنة، زيتون، مربى، قهوة أو شاي",
+        "original_price": 25.00,
+        "discounted_price": 18.00,
+        "discount_percentage": 28,
+        "available": true,
+        "image": "breakfast.jpg"
+      },
+      {
+        "id": 2,
+        "name": "ساندويش شاورما دجاج",
+        "description": "شاورما دجاج مع خضار وثومية وخبز صاج",
+        "original_price": 18.00,
+        "discounted_price": 12.00,
+        "discount_percentage": 33,
+        "available": true,
+        "image": "shawarma.jpg"
+      },
+      {
+        "id": 3,
+        "name": "بيتزا خضار كبيرة",
+        "description": "بيتزا خضار كبيرة الحجم مع جبنة موتزاريلا",
+        "original_price": 35.00,
+        "discounted_price": 25.00,
+        "discount_percentage": 29,
+        "available": true,
+        "image": "pizza.jpg"
+      },
+      {
+        "id": 4,
+        "name": "سلطة سيزر",
+        "description": "سلطة سيزر مع دجاج مشوي وخبز محمص",
+        "original_price": 22.00,
+        "discounted_price": 15.00,
+        "discount_percentage": 32,
+        "available": true,
+        "image": "caesar.jpg"
+      },
+      {
+        "id": 5,
+        "name": "وجبة برجر لحم",
+        "description": "برجر لحم مع بطاطس مقلية ومشروب غازي",
+        "original_price": 30.00,
+        "discounted_price": 20.00,
+        "discount_percentage": 33,
+        "available": false,
+        "image": "burger.jpg"
+      }
+    ],
+    "discounts": [
+      {
+        "id": 1,
+        "title": "خصم الطلاب",
+        "description": "خصم خاص للطلاب بنسبة 20% على جميع الوجبات",
+        "percentage": 20,
+        "code": "STUDENT20"
+      },
+      {
+        "id": 2,
+        "title": "خصم أول طلب",
+        "description": "خصم 25% على أول طلب لك",
+        "percentage": 25,
+        "code": "FIRSTORDER25"
+      },
+      {
+        "id": 3,
+        "title": "خصم نهاية الأسبوع",
+        "description": "خصم 15% على جميع الطلبات يومي الجمعة والسبت",
+        "percentage": 15,
+        "code": "WEEKEND15"
+      }
+    ]
+  }

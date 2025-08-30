@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل متجر جديد</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .card {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .logo-preview {
+            max-width: 150px;
+            max-height: 150px;
+            display: none;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            margin-top: 10px;
+        }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+        }
+        .business-type-icon {
+            margin-left: 5px;
+        }
+        .password-strength .progress {
+            height: 5px;
+            margin-top: 5px;
+        }
+        .was-validated .form-control:invalid, 
+        .was-validated .form-control:invalid:focus {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.25rem rgba(220,53,69,.25);
+        }
+        .was-validated .form-control:valid, 
+        .was-validated .form-control:valid:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.25rem rgba(25,135,84,.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white text-center py-3">
+                        <h4><i class="fas fa-store-alt me-2"></i>تسجيل متجر جديد</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="storeRegisterForm" class="needs-validation" novalidate enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="storeName" class="form-label">اسم المتجر</label>
+                                <input type="text" class="form-control" id="storeName" name="storeName" required>
+                                <div class="invalid-feedback">يرجى إدخال اسم المتجر</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="storeLogo" class="form-label">لوجو المتجر</label>
+                                <input type="file" class="form-control" id="storeLogo" name="storeLogo" accept="image/*" required>
+                                <div class="invalid-feedback">يرجى اختيار لوجو للمتجر</div>
+                                <img id="logoPreview" class="logo-preview mt-2" alt="معاينة اللوجو">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="storeLocation" class="form-label">موقع المتجر (رابط جوجل ماب)</label>
+                                <input type="url" class="form-control" id="storeLocation" name="storeLocation" placeholder="https://goo.gl/maps/..." required>
+                                <div class="invalid-feedback">يرجى إدخال رابط موقع المتجر من جوجل ماب</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="storeEmail" class="form-label">البريد الإلكتروني</label>
+                                <div class="input-group">
+                                    <input type="email" class="form-control" id="storeEmail" name="storeEmail" required>
+                                    <button class="btn btn-primary" type="button" id="sendVerificationBtn">
+                                        <span id="codeText">إرسال كود التحقق</span>
+                                        <span id="codeTimer" class="d-none"></span>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">يرجى إدخال بريد إلكتروني صحيح</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="verificationCode" class="form-label">كود التحقق</label>
+                                <input type="text" class="form-control" id="verificationCode" name="verificationCode" required>
+                                <div class="invalid-feedback">يرجى إدخال كود التحقق</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="businessType" class="form-label">نوع التجارة</label>
+                                <select class="form-select" id="businessType" name="businessType" required>
+                                    <option value="" selected disabled>اختر نوع التجارة</option>
+                                    <option value="مطعم"><i class="fas fa-utensils business-type-icon"></i> مطعم</option>
+                                    <option value="حلويات"><i class="fas fa-cookie business-type-icon"></i> حلويات</option>
+                                    <option value="مقهى"><i class="fas fa-coffee business-type-icon"></i> مقهى</option>
+                                    <option value="ملابس نسائية"><i class="fas fa-female business-type-icon"></i> ملابس نسائية</option>
+                                    <option value="ملابس رجالية"><i class="fas fa-male business-type-icon"></i> ملابس رجالية</option>
+                                    <option value="ملابس نسائية ورجالية"><i class="fas fa-tshirt business-type-icon"></i> ملابس نسائية ورجالية</option>
+                                    <option value="ساعات"><i class="fas fa-tshirt business-type-icon"></i> ساعات</option>
+                                </select>
+                                <div class="invalid-feedback">يرجى اختيار نوع التجارة</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="storePassword" class="form-label">كلمة المرور</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="storePassword" name="storePassword" required>
+                                    <button class="btn btn-outline-secondary toggle-password" type="button">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">يرجى إدخال كلمة المرور</div>
+                                <div class="password-strength mt-2">
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small class="text-muted">قوة كلمة المرور: <span class="strength-text">ضعيفة</span></small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="confirmPassword" class="form-label">تأكيد كلمة المرور</label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required>
+                                    <button class="btn btn-outline-secondary toggle-password" type="button">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="invalid-feedback">كلمة المرور غير متطابقة</div>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                    <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                                    تسجيل المتجر
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle me-2"></i>تم التسجيل بنجاح</h5>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 5rem;"></i>
+                    <h4 class="mb-3">تم تسجيل متجرك بنجاح!</h4>
+                    <p class="mb-4">سيتم مراجعة طلبك من قبل إدارة الموقع وسيتم إعلامك عند الموافقة.</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 100%"></div>
+                    </div>
+                    <p>سيتم تحويلك تلقائياً خلال <span id="countdown">5</span> ثواني</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#storeLogo').change(function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        $('#logoPreview').attr('src', e.target.result).show();
+                    }
+                    reader.readAsDataURL(file);
+                } else {
+                    $('#logoPreview').hide();
+                }
+            });
+
+            $('.toggle-password').click(function() {
+                const input = $(this).siblings('input');
+                const icon = $(this).find('i');
+                
+                if (input.attr('type') === 'password') {
+                    input.attr('type', 'text');
+                    icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                } else {
+                    input.attr('type', 'password');
+                    icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                }
+            });
+            $('#storePassword').on('input', function() {
+                const password = $(this).val();
+                const strengthBar = $('.progress-bar');
+                const strengthText = $('.strength-text');
+                
+                let strength = 0;
+                
+                if (password.length > 0) strength += 1;
+                if (password.length >= 8) strength += 1;
+                
+                if (/[A-Z]/.test(password)) strength += 1;
+                
+                if (/[0-9]/.test(password)) strength += 1;
+                
+                if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+                
+                let width = 0;
+                let color = '';
+                let text = '';
+                
+                switch(strength) {
+                    case 0:
+                        width = 0;
+                        color = 'bg-danger';
+                        text = 'ضعيفة';
+                        break;
+                    case 1:
+                    case 2:
+                        width = 25;
+                        color = 'bg-danger';
+                        text = 'ضعيفة';
+                        break;
+                    case 3:
+                        width = 50;
+                        color = 'bg-warning';
+                        text = 'متوسطة';
+                        break;
+                    case 4:
+                        width = 75;
+                        color = 'bg-info';
+                        text = 'قوية';
+                        break;
+                    case 5:
+                        width = 100;
+                        color = 'bg-success';
+                        text = 'قوية جداً';
+                        break;
+                }
+                
+                strengthBar.css('width', width + '%').removeClass('bg-danger bg-warning bg-info bg-success').addClass(color);
+                strengthText.text(text);
+            });
+
+            $('#sendVerificationBtn').click(function() {
+                const email = $('#storeEmail').val();
+                
+                if (!email) {
+                    $('#storeEmail').addClass('is-invalid');
+                    showToast('يرجى إدخال البريد الإلكتروني', 'danger');
+                    return;
+                }
+                
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    $('#storeEmail').addClass('is-invalid');
+                    showToast('البريد الإلكتروني غير صحيح', 'danger');
+                    return;
+                }
+                
+                $('#storeEmail').removeClass('is-invalid');
+                
+                const btn = $(this);
+                btn.prop('disabled', true);
+                $('#codeText').addClass('d-none');
+                $('#codeTimer').removeClass('d-none');
+                
+                let timeLeft = 60;
+                updateTimer(timeLeft);
+                
+                const timer = setInterval(function() {
+                    timeLeft--;
+                    updateTimer(timeLeft);
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        btn.prop('disabled', false);
+                        $('#codeText').removeClass('d-none');
+                        $('#codeTimer').addClass('d-none');
+                    }
+                }, 1000);
+                
+                $.ajax({
+                    url: 'send_verificationn.php',
+                    type: 'POST',
+                    data: { email: email },
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            showToast('تم إرسال كود التحقق إلى بريدك الإلكتروني', 'success');
+                        } else {
+                            showToast(response.message || 'حدث خطأ أثناء إرسال كود التحقق', 'danger');
+                            clearInterval(timer);
+                            btn.prop('disabled', false);
+                            $('#codeText').removeClass('d-none');
+                            $('#codeTimer').addClass('d-none');
+                        }
+                    },
+                    error: function() {
+                        showToast('حدث خطأ في الاتصال بالخادم', 'danger');
+                        clearInterval(timer);
+                        btn.prop('disabled', false);
+                        $('#codeText').removeClass('d-none');
+                        $('#codeTimer').addClass('d-none');
+                    }
+                });
+            });
+            
+            function updateTimer(seconds) {
+                const minutes = Math.floor(seconds / 60);
+                const remainingSeconds = seconds % 60;
+                $('#codeTimer').text(`${minutes}:${remainingSeconds < 10 ? '0' : ''}${remainingSeconds}`);
+            }
+
+            function showToast(message, type = 'success') {
+                const toast = $(`
+                    <div class="toast align-items-center text-white bg-${type} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                        <div class="d-flex">
+                            <div class="toast-body">
+                                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} me-2"></i>
+                                ${message}
+                            </div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                    </div>
+                `);
+                
+                $('.toast-container').append(toast);
+                const bsToast = new bootstrap.Toast(toast[0]);
+                bsToast.show();
+                
+                toast.on('hidden.bs.toast', function() {
+                    toast.remove();
+                });
+            }
+
+            $('#storeRegisterForm').submit(function(e) {
+                e.preventDefault();
+                
+                const form = $(this);
+                if (!form[0].checkValidity()) {
+                    e.stopPropagation();
+                    form.addClass('was-validated');
+                    
+                    const firstInvalid = form.find(':invalid').first();
+                    if (firstInvalid.length) {
+                        showToast(firstInvalid.siblings('.invalid-feedback').text() || 'يرجى تعبئة الحقل المطلوب', 'danger');
+                        firstInvalid.focus();
+                    }
+                    
+                    return;
+                }
+                
+                if ($('#storePassword').val() !== $('#confirmPassword').val()) {
+                    $('#confirmPassword').addClass('is-invalid');
+                    showToast('كلمة المرور غير متطابقة', 'danger');
+                    return;
+                }
+                
+                const submitBtn = $('#submitBtn');
+                submitBtn.prop('disabled', true);
+                submitBtn.find('.spinner-border').removeClass('d-none');
+                
+                const formData = new FormData(this);
+                
+                $.ajax({
+                    url: 'register_store.php',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response.success) {
+                            const modal = new bootstrap.Modal('#successModal');
+                            modal.show();
+                            
+                            form.removeClass('was-validated')[0].reset();
+                            $('#logoPreview').hide();
+                            $('.progress-bar').css('width', '0%').removeClass('bg-success bg-info bg-warning bg-danger');
+                            $('.strength-text').text('ضعيفة');
+                            
+                            let seconds = 5;
+                            $('#countdown').text(seconds);
+                            
+                            const countdown = setInterval(function() {
+                                seconds--;
+                                $('#countdown').text(seconds);
+                                
+                                if (seconds <= 0) {
+                                    clearInterval(countdown);
+                                    window.location.href = '../log&in.html';
+                                }
+                            }, 1000);
+                        } else {
+                            showToast(response.message || 'حدث خطأ أثناء التسجيل', 'danger');
+                        }
+                    },
+                    error: function(xhr) {
+                        let errorMessage = 'حدث خطأ في الاتصال بالخادم';
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            errorMessage = xhr.responseJSON.message;
+                        }
+                        showToast(errorMessage, 'danger');
+                    },
+                    complete: function() {
+                        submitBtn.prop('disabled', false);
+                        submitBtn.find('.spinner-border').addClass('d-none');
+                    }
+                });
+            });
+            
+            $('input, select').on('input change', function() {
+                $(this).removeClass('is-invalid');
+            });
+        });
+    </script>
+</body>
+</html>
